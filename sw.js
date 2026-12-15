@@ -1,5 +1,5 @@
 /* POLSKI STEP BY STEP — service worker */
-const VERSION = 'pss-v1.0.2';
+const VERSION = 'pss-v1.0.3';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './assets/styles.css', './assets/store.js', './assets/audio.js', './assets/app.js',
@@ -35,8 +35,10 @@ self.addEventListener('fetch', (e) => {
     e.respondWith((async () => {
       try {
         const fresh = await fetch(req);
-        const cache = await caches.open(VERSION);
-        cache.put('./index.html', fresh.clone());
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(VERSION);
+          cache.put('./index.html', fresh.clone());
+        }
         return fresh;
       } catch (err) {
         const cache = await caches.open(VERSION);
