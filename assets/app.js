@@ -1050,20 +1050,6 @@
     '</div></section>';
   }
 
-  /* ---------------- voice availability notice ---------------- */
-  function voiceNotice() {
-    if (!SP) return '';
-    const st = SP.status ? SP.status() : { ok: true };
-    if (st.ok) return '';
-    const isIOSDevice = isIOS;
-    const steps = isIOSDevice
-      ? '<ol style="margin:8px 0 0;padding-inline-start:1.1em"><li>افتحي <b>الإعدادات</b> في الآيفون.</li><li><b>إمكانية الوصول</b> ← <b>المحتوى المنطوق</b> ← <b>الأصوات</b> ← <b>البولندية</b>.</li><li>نزّلي صوتًا بولنديًا (مثل Zosia) ثم ارجعي للموقع وحدّثي الصفحة.</li></ol>'
-      : '<ol style="margin:8px 0 0;padding-inline-start:1.1em"><li>افتحي <b>الإعدادات</b> ← <b>إدارة الجهاز</b> ← <b>تحويل النص إلى كلام</b> (أو Text-to-speech).</li><li>اختاري محرك Google ثم <b>تثبيت بيانات صوتية</b> ← <b>البولندية</b>.</li><li>ارجعي للموقع وحدّثي الصفحة.</li></ol>';
-    return '<div class="note warn" style="margin:0 0 18px"><span style="font-size:1.2rem">🔈</span><div><b>لا يوجد صوت بولندي مثبّت على هذا الجهاز.</b>' +
-      (st.reason === 'unsupported' ? ' المتصفح لا يدعم النطق الصوتي.' : ' الأزرار تعمل، لكن النطق قد يخرج بلكنة لغة أخرى، وهذا غير دقيق للتعلم.') +
-      steps + '<div class="small muted" style="margin-top:6px">النص البولندي والنطق العربي التقريبي مكتوبان دائمًا، فالدروس مفهومة حتى قبل تثبيت الصوت.</div></div></div>';
-  }
-
   /* ---------------- router ---------------- */
   let afterRender = null;
 
