@@ -250,7 +250,7 @@
     ).join('');
   }
   function installBarHTML() {
-    return '<div class="install-bar"> +
+    return '<div class="install-bar">' +
       icon('download') +
       '<div class="ib-txt">ثبّت الموقع على شاشتك<small>يفتح كتطبيق، ويعمل بدون إنترنت</small></div>' +
       '<button class="btn btn-sm" data-install>تثبيت الآن</button>' +
