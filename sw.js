@@ -1,9 +1,10 @@
 /* POLSKI STEP BY STEP — service worker */
-const VERSION = 'pss-v1.0.3';
+const VERSION = 'pss-v1.0.4';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './assets/styles.css', './assets/store.js', './assets/audio.js', './assets/app.js',
   './assets/data/a0.js', './assets/data/levels.js',
+  './audio/manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 
