@@ -1,5 +1,6 @@
 /* POLSKI STEP BY STEP — service worker */
-const VERSION = 'pss-v1.0.7';
+const VERSION = 'pss-v1.1.0';
+const OFFLINE = 'pss-offline-v1'; // the user's full offline copy: never deleted by an update
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './assets/styles.css', './assets/store.js', './assets/audio.js', './assets/app.js',
@@ -21,7 +22,20 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k !== VERSION && k !== OFFLINE).map((k) => caches.delete(k)));
+    // If the learner downloaded the whole site, refresh its core files with this
+    // version so an update never drops them back to needing the network.
+    try {
+      if (await caches.has(OFFLINE)) {
+        const off = await caches.open(OFFLINE);
+        await Promise.all(CORE.map(async (url) => {
+          try {
+            const res = await fetch(url, { cache: 'reload' });
+            if (res && res.ok) await off.put(url, res);
+          } catch (e) {}
+        }));
+      }
+    } catch (e) {}
     await self.clients.claim();
   })());
 });
@@ -43,7 +57,14 @@ self.addEventListener('fetch', (e) => {
         return fresh;
       } catch (err) {
         const cache = await caches.open(VERSION);
-        return (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
+        const shell = (await cache.match('./index.html')) || (await cache.match('./'));
+        if (shell) return shell;
+        try {
+          const off = await caches.open(OFFLINE);
+          const offShell = (await off.match('./index.html')) || (await off.match('./'));
+          if (offShell) return offShell;
+        } catch (e2) {}
+        return Response.error();
       }
     })());
     return;
@@ -51,7 +72,13 @@ self.addEventListener('fetch', (e) => {
 
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
-    const hit = await cache.match(req);
+    let hit = await cache.match(req);
+    if (!hit) {
+      try {
+        const off = await caches.open(OFFLINE);
+        hit = await off.match(req);
+      } catch (err) {}
+    }
     if (hit) {
       fetch(req).then((res) => { if (res && res.ok) cache.put(req, res.clone()); }).catch(() => {});
       return hit;
