@@ -83,6 +83,7 @@
     opts = opts || {};
     if (!synth || !text) { if (opts.onerror) opts.onerror(new Error('no-synth')); return false; }
     refresh();
+    warnOnce();
     stop();
     const rate = Math.max(0.5, Math.min(1.2, opts.rate || 1));
     const u = new SpeechSynthesisUtterance(String(text));
@@ -132,8 +133,30 @@
     speak(text, { btn: el, rate: rate, loop: loop });
   });
 
+  let warned = false;
+  function status() {
+    if (!synth) return { ok: false, reason: 'unsupported' };
+    refresh();
+    if (!plVoice) return { ok: false, reason: 'no-voice' };
+    if (!/^pl/i.test(plVoice.lang || '')) return { ok: false, reason: 'fallback', lang: plVoice.lang, name: plVoice.name };
+    return { ok: true, lang: plVoice.lang, name: plVoice.name };
+  }
+  function warnOnce() {
+    if (warned) return;
+    const st = status();
+    if (st.ok) return;
+    warned = true;
+    const el = document.getElementById('toast');
+    if (el) {
+      el.innerHTML = '<div>جهازك لا يحتوي على صوت بولندي مثبّت، فالنطق قد يكون غير دقيق. راجع التنبيه أعلى الصفحة لطريقة تثبيته.</div>';
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 6000);
+    }
+  }
+
   window.PSS = window.PSS || {};
   window.PSS.speech = {
+    status: status, warnOnce: warnOnce,
     supported: !!synth,
     hasPolish, voiceName, speak, stop, toggle, refresh,
     voices: () => voices
