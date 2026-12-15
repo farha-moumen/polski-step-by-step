@@ -1,0 +1,22 @@
+{
+  "id": "/polski-step-by-step/",
+  "name": "POLSKI STEP BY STEP — تعلّم البولندية بالعربية",
+  "short_name": "Polski Step",
+  "description": "منصة مجانية لتعليم اللغة البولندية للعرب من المستوى A0 حتى C1: دروس بالعربية، نطق صوتي، قاموس، تمارين وامتحانات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#D22630",
+  "categories": ["education", "language"],
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "./icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"}
+  ]
+}
