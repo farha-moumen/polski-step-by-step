@@ -401,3 +401,13 @@ html[data-theme="dark"] .toast div{background:#22303F;color:#EAF2FA}
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .spacer{flex:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* mobile header fixes */
+@media(max-width:620px){
+  .install-top{display:none!important}
+  .bt-ar{display:none}
+  .bt-lat{font-size:.72rem;letter-spacing:.06em}
+  .brand-text{max-width:150px;overflow:hidden}
+  .topbar-inner{gap:8px}
+}
+@media(max-width:380px){ .bt-lat{display:none} }
