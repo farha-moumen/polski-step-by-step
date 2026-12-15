@@ -200,7 +200,7 @@
       '</div></div>' +
     '</div></section>' +
 
-    (isStandalone() ? '' : '<div class="wrap" data-install-slot>' + installBarHTML() + '</div>') +
+    (isStandalone() ? '' : '<div class="wrap">' + installBarHTML() + '</div>') +
 
     '<section class="section"><div class="wrap">' +
       '<div class="section-head"><div><h2>لماذا POLSKI STEP BY STEP؟</h2><p>مبني للعربي الذي يريد أن يتكلم، لا أن يحفظ فقط.</p></div></div>' +
@@ -250,7 +250,7 @@
     ).join('');
   }
   function installBarHTML() {
-    return '<div class="install-bar" data-install-slot>' +
+    return '<div class="install-bar"> +
       icon('download') +
       '<div class="ib-txt">ثبّت الموقع على شاشتك<small>يفتح كتطبيق، ويعمل بدون إنترنت</small></div>' +
       '<button class="btn btn-sm" data-install>تثبيت الآن</button>' +
