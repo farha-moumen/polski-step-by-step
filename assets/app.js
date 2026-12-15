@@ -61,22 +61,169 @@
 
   /* ---------------- toast + sheet ---------------- */
   let toastTimer = null;
-  function toast(msg) {
-    const el = $('#toast');
-    el.innerHTML = '<div>' + esc(msg) + '</div>';
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  let toastQueue = [];
+  function toast(msg, cls) {
+    toastQueue.push({ msg: msg, cls: cls || '' });
+    if (!toastTimer) nextToast();
   }
-  function openSheet(html) {
+  function nextToast() {
+    const item = toastQueue.shift();
+    if (!item) { toastTimer = null; return; }
+    const el = $('#toast');
+    el.className = 'toast' + (item.cls ? ' ' + item.cls : '');
+    el.innerHTML = '<div>' + esc(item.msg) + '</div>';
+    el.classList.add('show');
+    toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+      toastTimer = setTimeout(nextToast, 240);
+    }, 2800);
+  }
+
+  let sheetOnClose = null;
+  function openSheet(html, onClose) {
     const s = $('#sheet');
     s.innerHTML = '<button class="x-close" type="button" aria-label="إغلاق">' + icon('close') + '</button>' + html;
     s.hidden = false;
     $('#sheetBackdrop').hidden = false;
     s.querySelector('.x-close').addEventListener('click', closeSheet);
     $('#sheetBackdrop').addEventListener('click', closeSheet, { once: true });
+    sheetOnClose = onClose || null;
   }
-  function closeSheet() { $('#sheet').hidden = true; $('#sheetBackdrop').hidden = true; }
+  function closeSheet() {
+    $('#sheet').hidden = true;
+    $('#sheetBackdrop').hidden = true;
+    const cb = sheetOnClose;
+    sheetOnClose = null;
+    if (cb) { try { cb(); } catch (e) { console.error(e); } }
+  }
+
+  /* ---------------- the learner's name + encouragement ----------------
+     Lines are short and Egyptian. A gendered line carries f/m forms plus a
+     neutral one for a learner who picked no form. Nothing here fires on a
+     wrong answer: a mistake gets the correction, not praise. */
+  const CHEERS = {
+    start: [
+      'أهلًا يا {name}، يلا نبدأ',
+      'نوّرت يا {name}. أول درس مستنيك',
+      '{name}، نبدأ من أول خطوة؟ يلا'
+    ],
+    lesson: [
+      { f: 'شاطرة يا {name}', m: 'شاطر يا {name}', n: 'برافو يا {name}' },
+      'برافو يا {name}، درس كمان خلص',
+      '{name}، درس جديد في جيبك',
+      'تمام يا {name}، كمّل كده',
+      'إيه الحلاوة دي يا {name}',
+      '{name}، خطوة كمان وقرّبت',
+      'ماشي صح يا {name}، كمّل',
+      '{name}، ده مش سهل وعملته'
+    ],
+    perfect: [
+      '١٠٠٪ يا {name}! مفيش ولا غلطة',
+      '{name}، كل الإجابات صح. تحفة'
+    ],
+    unit: [
+      '{name}، الوحدة كلها خلصت',
+      'وحدة كاملة يا {name}! مجهود حقيقي'
+    ],
+    level: [
+      '{name}، كل دروس A0 خلصت. الامتحان النهائي مستنيك',
+      'كل دروس A0 خلصت يا {name}. وقت الامتحان النهائي'
+    ],
+    exam: [
+      'مبروك يا {name}، نجحت في امتحان A0',
+      '{name}، الامتحان عدّى. مبروك'
+    ],
+    streak: [
+      '{name}، {n} أيام ورا بعض. الاستمرار هو اللي بيوصل',
+      'يوم {n} على التوالي يا {name}. متكسرهاش'
+    ],
+    practice: [
+      '{name}، مراجعة حلوة. الكلمات دي هتفضل معاك',
+      'تمرين كويس يا {name}'
+    ]
+  };
+
+  function cheerLine(kind, vars) {
+    const list = CHEERS[kind];
+    if (!list || !list.length) return '';
+    const st = S.state;
+    st.cheers = st.cheers || {};
+    let i = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && st.cheers[kind] === i) i = (i + 1) % list.length;
+    st.cheers[kind] = i;
+    S.save();
+    let line = list[i];
+    if (line && typeof line === 'object') {
+      const g = (st.profile && st.profile.gender) || '';
+      line = g === 'f' ? line.f : (g === 'm' ? line.m : line.n);
+    }
+    const name = (st.profile && st.profile.name) || '';
+    line = String(line || '');
+    if (!name) line = line.replace(/\s*،?\s*يا \{name\}/g, '').replace(/\{name\}\s*،?\s*/g, '');
+    else line = line.replace(/\{name\}/g, name);
+    return line.replace(/\{n\}/g, String((vars && vars.n) || '')).replace(/\s+/g, ' ').trim();
+  }
+
+  function cheer(kind, vars) {
+    const line = cheerLine(kind, vars);
+    if (line) toast(line, 'cheer');
+  }
+
+  function cheerStreak() {
+    const st = S.state;
+    const n = (st.streak && st.streak.count) || 0;
+    if (n < 2) return;
+    const today = S.todayKey();
+    st.cheers = st.cheers || {};
+    if (st.cheers.streakDay === today) return;
+    st.cheers.streakDay = today;
+    S.save();
+    cheer('streak', { n: n });
+  }
+
+  let nameGender = '';
+  function nameSheet(firstRun) {
+    const p = S.state.profile || {};
+    nameGender = p.gender || '';
+    const chip = (v, label) => '<button class="chip ' + (nameGender === v ? 'on' : '') + '" type="button" data-g="' + v + '">' + label + '</button>';
+    openSheet(
+      '<h3>' + (firstRun ? 'إيه الاسم اللي نحب نناديك بيه؟' : 'تغيير الاسم') + '</h3>' +
+      '<p class="muted small" style="margin-top:6px">' +
+        (firstRun
+          ? 'اكتب اسمك أو اللقب اللي بتحبه — زي «منونة» أو «نونا». هنستخدمه في التشجيع بعد كل إنجاز. بيتحفظ على جهازك بس، ومفيش حساب ولا تسجيل.'
+          : 'الاسم بيتحفظ على جهازك بس، وتقدر تغيّره في أي وقت.') +
+      '</p>' +
+      '<label class="name-field"><span>الاسم أو اللقب</span>' +
+        '<input id="nameInput" type="text" dir="auto" maxlength="24" autocomplete="nickname" enterkeyhint="done" placeholder="مثال: منونة" value="' + esc(p.name || '') + '"></label>' +
+      '<div style="margin-top:14px"><span class="small muted">صيغة التشجيع (اختياري)</span>' +
+        '<div class="chips">' + chip('f', 'مؤنث') + chip('m', 'مذكر') + chip('', 'بدون') + '</div></div>' +
+      '<div class="flex" style="margin-top:18px;justify-content:space-between">' +
+        (firstRun ? '<button class="btn btn-ghost" type="button" data-name-skip>تخطي دلوقتي</button>' : '<span></span>') +
+        '<button class="btn btn-primary" type="button" data-name-save>حفظ</button>' +
+      '</div>',
+      () => { if (firstRun) S.setProfile({ onboarded: true }); }
+    );
+    const input = $('#nameInput');
+    if (input) {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); saveName(); }
+      });
+      setTimeout(() => { try { input.focus(); } catch (e) {} }, 140);
+    }
+  }
+
+  function saveName() {
+    const input = $('#nameInput');
+    const name = String(input ? input.value : '')
+      .replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 24);
+    S.setProfile({ name: name, gender: nameGender, onboarded: true });
+    sheetOnClose = null;
+    closeSheet();
+    const path = (location.hash || '').replace(/^#/, '');
+    if (!path || path === '/' || path.indexOf('/plan') === 0) router();
+    if (name) cheer('start');
+    else toast('تقدر تضيف اسمك في أي وقت من صفحة «خطتي»');
+  }
 
   /* ---------------- navigation ---------------- */
   const NAV = [
@@ -250,7 +397,7 @@
     return '' +
     '<section class="hero"><div class="wrap hero-inner">' +
       '<div>' +
-        '<span class="eyebrow">' + icon('star') + ' مجاني بالكامل — بدون اشتراك ولا حساب</span>' +
+        '<span class="eyebrow">' + icon('star') + (s.profile && s.profile.name ? ' أهلًا يا ' + esc(s.profile.name) + ' — مجاني بالكامل وبدون حساب' : ' مجاني بالكامل — بدون اشتراك ولا حساب') + '</span>' +
         '<h1>تعلّم البولندية <span class="hl">خطوة بخطوة</span><br>من الصفر إلى الاحتراف</h1>' +
         '<p class="hero-lead">منصة عربية لتعليم اللغة البولندية وفق الإطار الأوروبي CEFR، من المستوى التمهيدي A0 حتى C1. شرح بالعربية، أمثلة بالبولندية، نطق صوتي لكل كلمة وجملة، وتمارين وامتحانات تصحّح نفسها.</p>' +
         '<div class="hero-cta">' +
@@ -413,6 +560,14 @@
       '<span class="eyebrow">' + icon('chart') + 'خطتي التعليمية</span>' +
       '<h1>خطتي التعليمية</h1>' +
       '<p class="muted">كل ما تنجزه هنا محفوظ على جهازك. أغلق الموقع وارجع في أي وقت وستجد تقدمك كما تركته.</p>' +
+      '<div class="card name-card">' +
+        '<div>' +
+          (s.profile && s.profile.name
+            ? '<p class="small muted" style="margin:0">أهلًا</p><h3 style="margin:2px 0 4px">' + esc(s.profile.name) + '</h3><p class="small muted" style="margin:0">هنناديك بالاسم ده بعد كل إنجاز.</p>'
+            : '<h3 style="margin:0 0 4px">إيه اللي نحب نناديك بيه؟</h3><p class="small muted" style="margin:0">اكتب اسم أو لقب، وهنشجعك بيه بعد كل درس. اختياري تمامًا.</p>') +
+        '</div>' +
+        '<button class="btn btn-sm btn-outline" type="button" data-name-edit>' + (s.profile && s.profile.name ? 'تغيير الاسم' : 'أضف اسمك') + '</button>' +
+      '</div>' +
       '<div class="grid g4" style="margin:20px 0 8px">' +
         metric('book', st.done + ' / ' + st.total, 'دروس مكتملة') +
         metric('chart', st.pct + '%', 'نسبة إتمام A0') +
@@ -802,13 +957,21 @@
       pass: 60,
       nextHref: next ? '#/lesson/' + next.id : '#/exam/' + l.level.id,
       onFinish: (r) => {
-        if (r.pct >= 60) {
-          S.lessonDone(l.id, r.pct);
-          S.addXP(15);
-          toast('أكملت الدرس! ' + r.pct + '%');
-        } else {
-          toast('تحتاج 60% لإكمال الدرس. أعد المحاولة.');
+        if (r.pct < 60) {
+          toast('تحتاج 60% لإكمال الدرس. راجع الشرح وأعد المحاولة.');
+          return;
         }
+        const wasDone = S.isDone(l.id);
+        S.lessonDone(l.id, r.pct);
+        S.addXP(15);
+        if (wasDone) { toast('الدرس مكتمل عندك بالفعل — ' + r.pct + '%'); return; }
+        const unitDone = (l.unit.lessons || []).every((x) => S.isDone(x.id));
+        const levelDone = (l.level.units || []).every((u) => (u.lessons || []).every((x) => S.isDone(x.id)));
+        if (levelDone) cheer('level');
+        else if (unitDone) cheer('unit');
+        else if (r.pct === 100) cheer('perfect');
+        else cheer('lesson');
+        cheerStreak();
       }
     });
   }
@@ -927,7 +1090,7 @@
       quizUI($('#practiceHost'), shuffle(qs.concat(wordQs)), {
         label: 'تمرين',
         mode: 'practice',
-        onFinish: (r) => toast('نتيجتك: ' + r.pct + '% — ' + r.grade.label)
+        onFinish: (r) => { if (r.pct >= 80) cheer('practice'); else toast('نتيجتك: ' + r.pct + '% — ' + r.grade.label); }
       });
       $('#practiceHost').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -961,7 +1124,7 @@
       quizUI($('#reviewHost'), qs, {
         label: 'مراجعة',
         mode: 'review',
-        onFinish: (r) => toast('انتهت المراجعة: ' + r.pct + '%')
+        onFinish: (r) => { if (r.pct >= 70) cheer('practice'); else toast('انتهت المراجعة: ' + r.pct + '%'); }
       });
     });
   }
@@ -1106,7 +1269,8 @@
         onFinish: (r) => {
           const saved = S.examResult(ex.id, r.correct, r.total, r.grade.label);
           S.addXP(r.correct * 2);
-          toast('نتيجتك: ' + r.pct + '% — ' + r.grade.label);
+          if (r.pct >= ex.pass) { cheer('exam'); cheerStreak(); }
+          else toast('نتيجتك: ' + r.pct + '% — تحتاج ' + ex.pass + '% للنجاح. راجع الأسئلة اللي تحت.');
         }
       });
       $('#examHost').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1165,6 +1329,16 @@
 
   /* ---------------- global bindings ---------------- */
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-name-save]')) { e.preventDefault(); saveName(); return; }
+    if (e.target.closest('[data-name-skip]')) { e.preventDefault(); closeSheet(); return; }
+    if (e.target.closest('[data-name-edit]')) { e.preventDefault(); nameSheet(false); return; }
+    const g = e.target.closest('[data-g]');
+    if (g && $('#sheet') && !$('#sheet').hidden) {
+      e.preventDefault();
+      nameGender = g.getAttribute('data-g') || '';
+      $$('#sheet .chip').forEach((c) => c.classList.toggle('on', c === g));
+      return;
+    }
     if (e.target.closest('#offlineStart') || e.target.closest('#offlineRedo')) { e.preventDefault(); startOfflineDownload(); return; }
     const inst = e.target.closest('[data-install]');
     if (inst) { e.preventDefault(); installSheet(); return; }
@@ -1208,6 +1382,7 @@
     window.addEventListener('hashchange', router);
     router();
     S.touchDay();
+    if (!S.state.profile || !S.state.profile.onboarded) setTimeout(() => nameSheet(true), 500);
 
     if (!isStandalone() && (isIOS || deferredPrompt)) showInstallButtons(true);
 

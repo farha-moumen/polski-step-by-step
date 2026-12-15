@@ -1,5 +1,5 @@
 /* POLSKI STEP BY STEP — service worker */
-const VERSION = 'pss-v1.1.1';
+const VERSION = 'pss-v1.1.2';
 const OFFLINE = 'pss-offline-v1'; // the user's full offline copy: never deleted by an update
 const CORE = [
   './', './index.html', './manifest.webmanifest',

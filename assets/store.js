@@ -4,6 +4,8 @@
   const blank = () => ({
     v: 1,
     theme: 'auto',
+    profile: { name: '', gender: '', onboarded: false }, // nickname used in encouragement, on the device only
+    cheers: {},       // last encouragement line used per kind, so it never repeats back to back
     settings: { rate: 1, autoplayAr: false },
     xp: 0,
     streak: { count: 0, last: null },
@@ -25,6 +27,8 @@
         const parsed = JSON.parse(raw);
         state = Object.assign(blank(), parsed);
         state.settings = Object.assign({ rate: 1, autoplayAr: false }, parsed.settings || {});
+        state.profile = Object.assign({ name: '', gender: '', onboarded: false }, parsed.profile || {});
+        state.cheers = Object.assign({}, parsed.cheers || {});
         state.streak = Object.assign({ count: 0, last: null }, parsed.streak || {});
         state.daily = Object.assign({ date: null, xp: 0, goal: 50 }, parsed.daily || {});
       }
@@ -142,6 +146,12 @@
     return state.exams[examId];
   }
 
+  function setProfile(p) {
+    state.profile = Object.assign({ name: '', gender: '', onboarded: true }, state.profile || {}, p || {});
+    save();
+    return state.profile;
+  }
+
   function setTheme(t) { state.theme = t; save(); }
   function setSetting(k, v) { state.settings[k] = v; save(); }
 
@@ -154,7 +164,7 @@
     get state() { return state; },
     load, save, todayKey, touchDay, addXP, openLesson, lessonDone, isDone,
     toggleFav, isFav, markWrong, markRight, dueReviews, reviewCount,
-    examResult, setTheme, setSetting, reset,
+    examResult, setTheme, setSetting, setProfile, reset,
     get favs() { return state.favs; }
   };
 })();
