@@ -166,7 +166,7 @@
   async function offlineSizeMB() {
     const st = offlineState();
     if (st && st.bytes) return (st.bytes / 1048576).toFixed(1);
-    return '4';
+    return '3';
   }
 
   function offlineCardHTML() {
@@ -178,7 +178,7 @@
         '</div><button class="btn btn-outline btn-sm" id="offlineRedo">تحديث النسخة المحفوظة</button></div></div>';
     }
     return '<div class="card" id="offlineCard"><h3 style="margin:0 0 4px">استخدم الموقع بدون إنترنت</h3>' +
-      '<p class="muted small" style="margin:0 0 12px">نزّل الموقع كامل مرة واحدة: كل الدروس والقاموس والتمارين والامتحان وكل المقاطع الصوتية. الحجم حوالي ' + '4' + ' ميجابايت، وبعدها كل شيء يعمل بدون شبكة.</p>' +
+      '<p class="muted small" style="margin:0 0 12px">نزّل الموقع كامل مرة واحدة: كل الدروس والقاموس والتمارين والامتحان وكل المقاطع الصوتية. الحجم حوالي ' + '3' + ' ميجابايت، وبعدها كل شيء يعمل بدون شبكة.</p>' +
       '<button class="btn btn-primary" id="offlineStart">' + icon('download') + 'نزّل الموقع كامل الآن</button></div>';
   }
 
