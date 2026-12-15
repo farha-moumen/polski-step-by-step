@@ -115,7 +115,7 @@
       handled = true;
       stop();
       if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
-      const a = new Audio(file);
+      const a = new Audio(file + '?v=' + (m.build || '1'));
       currentAudio = a;
       a.playbackRate = Math.max(0.5, Math.min(1.2, opts.rate || 1));
       setBtn(btn, true);
