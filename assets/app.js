@@ -310,7 +310,8 @@
   const OFFLINE_KEY = 'pss_offline_state';
   const CORE_FILES = ['./', './index.html', './manifest.webmanifest', './assets/styles.css',
     './assets/store.js', './assets/audio.js', './assets/app.js', './assets/data/a0.js',
-    './assets/data/levels.js', './audio/manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
+    './assets/data/levels.js', './assets/data/talk.js', './audio/manifest.json',
+    './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
   function offlineState() {
     try { return JSON.parse(localStorage.getItem(OFFLINE_KEY) || 'null'); } catch (e) { return null; }
@@ -319,19 +320,20 @@
   async function offlineSizeMB() {
     const st = offlineState();
     if (st && st.bytes) return (st.bytes / 1048576).toFixed(1);
-    return '3';
+    return '4';
   }
 
+  function offlineSizeMBHint() { return '4'; }
   function offlineCardHTML() {
     const st = offlineState();
     if (st && st.done) {
       return '<div class="card" id="offlineCard"><div class="flex" style="justify-content:space-between"><div>' +
         '<h3 style="margin:0 0 4px">الموقع محفوظ على جهازك ✓</h3>' +
-        '<p class="muted small" style="margin:0">نُزّل ' + st.count + ' ملفًا (' + (st.bytes / 1048576).toFixed(1) + ' ميجابايت) — كل الدروس والقاموس والتمارين والامتحان وكل المقاطع الصوتية تعمل الآن بدون إنترنت.</p>' +
+        '<p class="muted small" style="margin:0">نُزّل ' + st.count + ' ملفًا (' + (st.bytes / 1048576).toFixed(1) + ' ميجابايت) — كل الدروس والقاموس والتمارين والامتحان والحوارات وكل المقاطع الصوتية تعمل الآن بدون إنترنت.</p>' +
         '</div><button class="btn btn-outline btn-sm" id="offlineRedo">تحديث النسخة المحفوظة</button></div></div>';
     }
     return '<div class="card" id="offlineCard"><h3 style="margin:0 0 4px">استخدم الموقع بدون إنترنت</h3>' +
-      '<p class="muted small" style="margin:0 0 12px">نزّل الموقع كامل مرة واحدة: كل الدروس والقاموس والتمارين والامتحان وكل المقاطع الصوتية. الحجم حوالي ' + '3' + ' ميجابايت، وبعدها كل شيء يعمل بدون شبكة.</p>' +
+      '<p class="muted small" style="margin:0 0 12px">نزّل الموقع كامل مرة واحدة: كل الدروس والقاموس والتمارين والامتحان والحوارات وكل المقاطع الصوتية. الحجم حوالي ' + offlineSizeMBHint() + ' ميجابايت، وبعدها كل شيء يعمل بدون شبكة.</p>' +
       '<button class="btn btn-primary" id="offlineStart">' + icon('download') + 'نزّل الموقع كامل الآن</button></div>';
   }
 
