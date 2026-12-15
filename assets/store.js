@@ -15,7 +15,8 @@
     exams: {},        // examId -> { best, last, at, grade, correct, total }
     daily: { date: null, xp: 0, goal: 50 },
     activity: [],     // [{ d, xp, lessons }]
-    seen: {}          // lessonId -> timestamp of first open
+    seen: {},         // lessonId -> timestamp of first open
+    talk: { done: {}, wrong: {} } // conversation trainer: finished dialogues + misses per topic
   });
 
   let state = blank();
@@ -29,6 +30,7 @@
         state.settings = Object.assign({ rate: 1, autoplayAr: false }, parsed.settings || {});
         state.profile = Object.assign({ name: '', gender: '', onboarded: false }, parsed.profile || {});
         state.cheers = Object.assign({}, parsed.cheers || {});
+        state.talk = Object.assign({ done: {}, wrong: {} }, parsed.talk || {});
         state.streak = Object.assign({ count: 0, last: null }, parsed.streak || {});
         state.daily = Object.assign({ date: null, xp: 0, goal: 50 }, parsed.daily || {});
       }
@@ -152,6 +154,17 @@
     return state.profile;
   }
 
+  function talkResult(id, first, total, wrongTopics) {
+    const t = state.talk || (state.talk = { done: {}, wrong: {} });
+    t.done = t.done || {}; t.wrong = t.wrong || {};
+    const prev = t.done[id] || {};
+    t.done[id] = { at: Date.now(), first: first, total: total, best: Math.max(prev.best || 0, first) };
+    (wrongTopics || []).forEach((k) => { t.wrong[k] = (t.wrong[k] || 0) + 1; });
+    touchDay();
+    save();
+    return t.done[id];
+  }
+
   function setTheme(t) { state.theme = t; save(); }
   function setSetting(k, v) { state.settings[k] = v; save(); }
 
@@ -164,7 +177,7 @@
     get state() { return state; },
     load, save, todayKey, touchDay, addXP, openLesson, lessonDone, isDone,
     toggleFav, isFav, markWrong, markRight, dueReviews, reviewCount,
-    examResult, setTheme, setSetting, setProfile, reset,
+    examResult, setTheme, setSetting, setProfile, talkResult, reset,
     get favs() { return state.favs; }
   };
 })();

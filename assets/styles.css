@@ -424,3 +424,31 @@ html[data-theme="dark"] .toast.cheer div{background:linear-gradient(135deg,#8E1A
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-family:inherit;font-size:.85rem;font-weight:700;color:var(--muted);cursor:pointer}
 .chip.on{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+
+/* conversation trainer */
+.talk-wrap{max-width:880px}
+.talk-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-top:16px;box-shadow:var(--shadow)}
+.talk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;color:var(--blue);margin-bottom:12px;flex-wrap:wrap}
+.talk-log{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto;padding:4px}
+.bubble{max-width:88%;border-radius:16px;padding:12px 14px}
+.bubble.them{background:var(--bg-alt);border:1px solid var(--line);align-self:flex-start}
+.bubble.you{background:var(--red-soft);border:1px solid var(--red-line);align-self:flex-end}
+.b-who{font-size:.72rem;font-weight:800;color:var(--muted);margin-bottom:4px}
+.b-pl{font-family:var(--font-lat);font-size:1.06rem;font-weight:700;color:var(--blue);direction:ltr;text-align:left}
+.b-tr{font-size:.86rem;color:var(--red);margin-top:2px}
+.b-ar{font-size:.9rem;color:var(--ink);margin-top:2px}
+.b-tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ask-line{font-size:.82rem;font-weight:800;color:var(--muted);margin:16px 0 8px}
+.talk-opts{display:grid;gap:10px}
+.talk-opt{display:block;text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.talk-opt:hover{border-color:var(--red);background:var(--red-soft)}
+.to-pl{display:block;font-family:var(--font-lat);font-weight:700;font-size:1rem;color:var(--blue);direction:ltr;text-align:left}
+.to-tr{display:block;font-size:.84rem;color:var(--red);margin-top:2px}
+.to-ar{display:block;font-size:.88rem;color:var(--muted);margin-top:2px}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.fb-ok{background:var(--bg-alt);border-color:var(--ok)}
+.fb-bad{background:var(--red-soft);border-color:var(--red-line)}
+.fb-title{display:flex;align-items:center;gap:6px;font-weight:800}
+.say-step{margin-top:6px}
+.advice{background:var(--bg-alt);border:1px solid var(--red-line);border-radius:14px;padding:14px 16px;margin:16px 0}
+.talk-card-sm h3{color:var(--blue)}

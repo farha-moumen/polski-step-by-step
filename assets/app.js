@@ -82,7 +82,7 @@
   let sheetOnClose = null;
   function openSheet(html, onClose) {
     const s = $('#sheet');
-    s.innerHTML = '<button class="x-close" type="button" aria-label="إغلاق">' + icon('close') + '</button>' + html;
+    s.innerHTML = '<button class="x-close" type="button" aria-label="إغلاق">' + icon('x') + '</button>' + html;
     s.hidden = false;
     $('#sheetBackdrop').hidden = false;
     s.querySelector('.x-close').addEventListener('click', closeSheet);
@@ -140,6 +140,11 @@
     practice: [
       '{name}، مراجعة حلوة. الكلمات دي هتفضل معاك',
       'تمرين كويس يا {name}'
+    ],
+    talk: [
+      '{name}، الحوار ده خلص. كلامك بقى أسرع',
+      'برافو يا {name}، عرفت ترد في الحوار',
+      '{name}، محادثة كاملة خلصت'
     ]
   };
 
@@ -228,6 +233,7 @@
   /* ---------------- navigation ---------------- */
   const NAV = [
     { href: '#/', label: 'الرئيسية', icon: 'home' },
+    { href: '#/talk', label: 'محادثة', icon: 'chat' },
     { href: '#/plan', label: 'خطتي', icon: 'chart' },
     { href: '#/levels', label: 'المستويات', icon: 'grid' },
     { href: '#/dictionary', label: 'القاموس', icon: 'book' },
@@ -432,6 +438,7 @@
         featureCard('book', 'شرح عربي كامل', 'كل قاعدة مشروحة بالعربية أولًا، ثم أمثلة بولندية مترجمة، ثم تدريب. لا تبدأ من صفحة بيضاء.') +
         featureCard('play', 'نطق حقيقي لكل كلمة', 'زر تشغيل بجانب كل كلمة وجملة، مع سرعة بطيئة وطبيعية وتكرار. يعمل على الآيفون والأندرويد بدون إنترنت.') +
         featureCard('cards', 'Shadowing وتسجيل صوتك', 'اسمع الجملة، كررها، سجّل صوتك وقارنه بالمتحدث البولندي. هذه أسرع طريقة لتحسين النطق.') +
+        featureCard('cards', 'مدرّب المحادثة', 'حوارات جاهزة من مواقف يومية: تسمع، تختار ردك، والتطبيق يصحح ويشرح السبب — وسؤال أبسط لو غلطت.') +
         featureCard('chart', 'مراجعة ذكية', 'الكلمات التي تخطئ فيها تعود إليك تلقائيًا في مراجعة مجدولة حتى تثبت.') +
         featureCard('medal', 'امتحانات بدرجات', 'اختبار بعد كل درس، وامتحان نهائي للمستوى بدرجة ونسبة نجاح، مع سبب الإجابة الصحيحة.') +
         featureCard('download', 'تطبيق على شاشتك', 'ثبّت الموقع كتطبيق على الآيفون أو الأندرويد أو الحاسوب، وافتحه بدون إنترنت.') +
@@ -965,7 +972,8 @@
         S.lessonDone(l.id, r.pct);
         S.addXP(15);
         if (wasDone) { toast('الدرس مكتمل عندك بالفعل — ' + r.pct + '%'); return; }
-        const unitDone = (l.unit.lessons || []).every((x) => S.isDone(x.id));
+        const unitLessons = l.unit.lessons || [];
+        const unitDone = unitLessons.length > 1 && unitLessons.every((x) => S.isDone(x.id));
         const levelDone = (l.level.units || []).every((u) => (u.lessons || []).every((x) => S.isDone(x.id)));
         if (levelDone) cheer('level');
         else if (unitDone) cheer('unit');
@@ -1230,6 +1238,270 @@
     });
   }
 
+  /* ---------------- conversation trainer (guided, not an AI) ---------------- */
+  const talkList = () => window.PSS.talk || [];
+  const talkById = (id) => talkList().find((t) => t.id === id);
+  let talkCur = null;
+
+  function talkTopicLabel(key) {
+    const d = talkList().find((t) => t.topicKey === key);
+    return d ? d.topic : key;
+  }
+  function talkLessonLink(key) {
+    const d = talkList().find((t) => t.topicKey === key);
+    if (!d) return '';
+    return '<a class="btn btn-sm btn-outline" href="#/lesson/' + d.lesson + '">راجع الدرس: ' + esc(d.lessonTitle) + '</a>';
+  }
+  function weakTopics() {
+    const w = (S.state.talk && S.state.talk.wrong) || {};
+    return Object.keys(w).filter((k) => w[k] >= 2).sort((a, b) => w[b] - w[a]);
+  }
+
+  function talkView() {
+    const done = (S.state.talk && S.state.talk.done) || {};
+    const weak = weakTopics();
+    const list = talkList();
+    const finished = list.filter((d) => done[d.id]).length;
+    return '<section class="section"><div class="wrap">' +
+      '<span class="eyebrow">' + icon('cards') + 'مدرّب المحادثة</span>' +
+      '<h1>مدرّب المحادثة</h1>' +
+      '<p class="muted" style="max-width:70ch">حوارات قصيرة من مواقف الحياة اليومية، بمستوى A0. تسمع الطرف التاني، تختار ردك أو تكتبه، والتطبيق يصحح ويشرح السبب. لو غلطت، بيسألك سؤال أبسط بدل ما يعيد نفس السؤال.</p>' +
+      '<div class="note">' + icon('info') + '<div>ده <b>مش ذكاء اصطناعي</b> ومش بيفهم كلام حر. الحوارات مكتوبة وجاهزة، والتصحيح مبني على قواعد محددة. لو عايزة كلام مفتوح، الكلام ده مش موجود في الموقع ومش هنقول إنه موجود.</div></div>' +
+      (weak.length ? '<div class="card advice"><h3 style="margin:0 0 6px">نقطة تحتاج تركيز</h3><p class="small" style="margin:0 0 10px">غلطت أكتر من مرة في: <b>' + weak.map((k) => esc(talkTopicLabel(k))).join('، ') + '</b>. راجع الدرس ده الأول، وبعدها ارجع للحوار.</p>' + weak.map(talkLessonLink).join(' ') + '</div>' : '') +
+      '<div class="grid g2" style="margin-top:18px">' + list.map((d) => {
+        const r = done[d.id];
+        return '<article class="card talk-card-sm">' +
+          '<div class="flex" style="justify-content:space-between"><span class="pill red">' + esc(d.topic) + '</span>' + (r ? '<span class="pill ok">' + icon('check') + ' خلصتها</span>' : '') + '</div>' +
+          '<h3 style="margin:10px 0 4px">' + esc(d.title) + '</h3>' +
+          '<p class="muted small" style="margin:0 0 10px">' + esc(d.desc) + '</p>' +
+          '<p class="small muted" style="margin:0 0 12px">' + d.steps.length + ' خطوة' + (r ? ' — أفضل نتيجة: ' + r.best + ' من ' + r.total : '') + '</p>' +
+          '<a class="btn btn-primary btn-sm" href="#/talk/' + d.id + '">' + icon('play') + (r ? 'أعد الحوار' : 'ابدأ الحوار') + '</a>' +
+        '</article>';
+      }).join('') + '</div>' +
+      '<p class="small muted" style="margin-top:18px">' + (finished ? 'خلصت ' + finished + ' من ' + list.length + ' حوار.' : 'لسه ما خلصتش أي حوار.') + ' كل تقدمك محفوظ على جهازك.</p>' +
+    '</div></section>';
+  }
+
+  function talkBubble(b) {
+    if (b.who === 'them') {
+      return '<div class="bubble them"><div class="b-who">' + esc(b.who_label || '') + '</div>' +
+        '<div class="b-pl" dir="ltr">' + esc(b.pl) + '</div>' +
+        '<div class="b-tr">' + esc(b.tr || '') + '</div>' +
+        '<div class="b-ar">' + esc(b.ar || '') + '</div>' +
+        '<div class="b-tools"><button class="abtn round" data-say="' + esc(b.pl) + '" data-icon="play" aria-label="استمع">' + icon('play') + '</button>' +
+        '<button class="abtn round" data-say="' + esc(b.pl) + '" data-rate="0.55" data-icon="slow" aria-label="بسرعة بطيئة">' + icon('slow') + '</button></div></div>';
+    }
+    return '<div class="bubble you"><div class="b-who">إجابتك</div>' +
+      '<div class="b-pl" dir="ltr">' + esc(b.pl) + '</div>' +
+      '<div class="b-tr">' + esc(b.tr || '') + '</div>' +
+      '<div class="b-ar">' + esc(b.ar || '') + '</div></div>';
+  }
+
+  function talkOptsHTML(opts, prefix) {
+    return '<div class="talk-opts">' + opts.map((o, i) =>
+      '<button class="talk-opt" data-talk-opt="' + i + '">' +
+        '<span class="to-pl" dir="ltr">' + esc(o.pl) + '</span>' +
+        '<span class="to-tr">' + esc(o.tr || '') + '</span>' +
+        '<span class="to-ar">' + esc(o.ar || '') + '</span>' +
+      '</button>').join('') + '</div>';
+  }
+
+  function talkFeedbackHTML() {
+    const p = talkCur.pending;
+    const step = talkCur.d.steps[talkCur.i];
+    const ok = p.opt.ok;
+    let nextLabel = 'التالي';
+    let nextAct = 'next';
+    if (!ok && p.phase === 'step' && step.simple) { nextLabel = 'سؤال أبسط'; nextAct = 'simple'; }
+    const right = !ok ? (p.phase === 'simple' ? step.simple.opts : step.opts).filter((o) => o.ok)[0] : null;
+    return '<div class="fb ' + (ok ? 'fb-ok' : 'fb-bad') + '">' +
+      '<div class="fb-title">' + (ok ? icon('check') + ' إجابة صح' : icon('x') + ' مش الإجابة المناسبة') + '</div>' +
+      '<p class="small" style="margin:6px 0 0">' + esc(p.opt.why || '') + '</p>' +
+      (right ? '<p class="small" style="margin:8px 0 0">الإجابة الصح هنا: <b dir="ltr">' + esc(right.pl) + '</b> — ' + esc(right.ar || '') + '</p>' : '') +
+      '<div class="flex" style="margin-top:12px"><button class="btn btn-primary btn-sm" data-talk-next="' + nextAct + '">' + nextLabel + ' ' + icon('arrow') + '</button></div>' +
+    '</div>';
+  }
+
+  function talkSayHTML() {
+    const d = talkCur.d;
+    return '<div class="say-step"><h3 style="margin:0 0 6px">قول الجملة دي</h3>' +
+      '<p class="small muted" style="margin:0 0 10px">اسمع، كرر، سجّل صوتك، وقارنه بالتسجيل. التسجيل بيتم على جهازك بس ومش بيتبعت لأي مكان.</p>' +
+      '<div class="bubble them" style="max-width:100%"><div class="b-pl" dir="ltr">' + esc(d.say.pl) + '</div><div class="b-tr">' + esc(d.say.tr) + '</div><div class="b-ar">' + esc(d.say.ar) + '</div>' +
+      '<div class="b-tools"><button class="abtn" data-say="' + esc(d.say.pl) + '" data-icon="play">' + icon('play') + '<span>استمع</span></button>' +
+      '<button class="abtn" data-say="' + esc(d.say.pl) + '" data-rate="0.55" data-icon="slow">' + icon('slow') + '<span>بطيء</span></button>' +
+      '<button class="btn btn-outline btn-sm" data-talk-rec>' + icon('mic') + 'سجّل صوتك</button>' +
+      '<button class="btn btn-ghost btn-sm" data-talk-stop-rec hidden>إيقاف التسجيل</button></div>' +
+      '<div class="rec-status" id="talkRecStatus"></div><div id="talkPlayback"></div></div>' +
+      '<div class="flex" style="margin-top:14px"><button class="btn btn-primary" data-talk-finish>خلصت الحوار ' + icon('arrow') + '</button></div>' +
+    '</div>';
+  }
+
+  function talkResultHTML() {
+    const d = talkCur.d;
+    const total = d.steps.length;
+    const first = talkCur.first;
+    const pct = Math.round((first / total) * 100);
+    const g = gradeFor(pct, 60);
+    const weak = talkCur.wrong.length > 0;
+    return '<div class="result-card">' + ringHTML(pct) +
+      '<div class="grade">' + esc(g.label) + '</div>' +
+      '<p class="muted" style="margin:0 0 4px">' + first + ' إجابة صح من أول مرة، من ' + total + ' خطوة</p>' +
+      '<div class="result-stats"><span class="pill ' + (pct >= 60 ? 'ok' : 'red') + '">' + (pct >= 60 ? 'أداء كويس' : 'محتاج تكرار') + '</span>' +
+      '<span class="pill">' + total + ' خطوة</span><span class="pill">' + (total - first) + ' محتاجة مراجعة</span></div>' +
+      (weak ? '<div class="advice" style="text-align:start;margin-top:14px"><h3 style="margin:0 0 6px">نقطة تحتاج تركيز: ' + esc(d.topic) + '</h3>' +
+        '<p class="small" style="margin:0 0 10px">غلطت في كذا خطوة في الحوار ده. راجع الدرس ده، وبعدها أعد الحوار — هتلاقي الفرق.</p>' + talkLessonLink(d.topicKey) + '</div>' :
+        '<p class="small muted" style="margin-top:10px">مفيش ولا غلطة. جرّب حوار تاني أو نفس الحوار بسرعة أكبر.</p>') +
+      '<div class="flex" style="justify-content:center;margin-top:16px">' +
+        '<button class="btn btn-outline" data-talk-restart>' + icon('repeat') + 'أعد الحوار</button>' +
+        '<a class="btn btn-primary" href="#/talk">حوار تاني ' + icon('arrow') + '</a>' +
+      '</div></div>';
+  }
+
+  function renderTalk() {
+    if (!talkCur) return;
+    const d = talkCur.d;
+    const head = $('#talkHead');
+    if (head) head.innerHTML = '<span>' + esc(d.title) + '</span><span class="pill red">الخطوة ' + Math.min(talkCur.i + 1, d.steps.length) + ' من ' + d.steps.length + '</span>';
+    const log = $('#talkLog');
+    if (log) { log.innerHTML = talkCur.log.map(talkBubble).join(''); log.scrollTop = log.scrollHeight; }
+    const stage = $('#talkStage');
+    if (!stage) return;
+    if (talkCur.phase === 'done') stage.innerHTML = talkResultHTML();
+    else if (talkCur.phase === 'say') stage.innerHTML = talkSayHTML();
+    else if (talkCur.pending) stage.innerHTML = talkFeedbackHTML();
+    else if (talkCur.phase === 'simple') stage.innerHTML = '<div class="ask-line">اختار ردك:</div>' + talkOptsHTML(d.steps[talkCur.i].simple.opts);
+    else stage.innerHTML = '<div class="ask-line">اختار ردك:</div>' + talkOptsHTML(d.steps[talkCur.i].opts);
+  }
+
+  function talkStartStep() {
+    const step = talkCur.d.steps[talkCur.i];
+    talkCur.log.push({ who: 'them', who_label: step.who, pl: step.pl, tr: step.tr, ar: step.ar });
+    talkCur.phase = 'step';
+    talkCur.pending = null;
+    renderTalk();
+    setTimeout(() => { try { SP.speak(step.pl, {}); } catch (e) {} }, 300);
+  }
+
+  function talkStartSimple() {
+    const step = talkCur.d.steps[talkCur.i];
+    talkCur.log.push({ who: 'them', who_label: step.who, pl: step.simple.pl, tr: step.simple.tr, ar: step.simple.ar });
+    talkCur.phase = 'simple';
+    talkCur.pending = null;
+    renderTalk();
+    setTimeout(() => { try { SP.speak(step.simple.pl, {}); } catch (e) {} }, 300);
+  }
+
+  function talkAdvance() {
+    talkCur.pending = null;
+    talkCur.i++;
+    if (talkCur.i >= talkCur.d.steps.length) {
+      talkCur.phase = 'say';
+      renderTalk();
+      return;
+    }
+    talkStartStep();
+  }
+
+  function talkFinish() {
+    const d = talkCur.d;
+    S.talkResult(d.id, talkCur.first, d.steps.length, Array.from(new Set(talkCur.wrong)));
+    S.addXP(talkCur.first * 4);
+    talkCur.phase = 'done';
+    renderTalk();
+    const pct = Math.round((talkCur.first / d.steps.length) * 100);
+    if (pct >= 80) cheer('talk'); else toast('خلصت الحوار — ' + pct + '٪ من أول مرة. أعد الحوار بعد المراجعة.');
+    cheerStreak();
+  }
+
+  function talkRunView(id) {
+    const d = talkById(id);
+    if (!d) return notFound();
+    talkCur = { d: d, i: 0, first: 0, wrong: [], phase: 'step', pending: null, log: [] };
+    return '<section class="section"><div class="wrap talk-wrap">' +
+      '<div class="crumbs"><a href="#/talk">مدرّب المحادثة</a> ' + icon('chev') + ' <span>' + esc(d.title) + '</span></div>' +
+      '<h1>' + esc(d.title) + '</h1>' +
+      '<p class="muted" style="max-width:70ch">' + esc(d.desc) + ' الحوار ' + d.steps.length + ' خطوات، وبعده خطوة تقول فيها جملة وتسجل صوتك.</p>' +
+      '<div class="talk-card"><div class="talk-head" id="talkHead"></div><div class="talk-log" id="talkLog"></div><div id="talkStage"></div></div>' +
+    '</div></section>';
+  }
+
+  function bindTalk() {
+    if (!talkCur) return;
+    talkStartStep();
+    const stage = $('#talkStage');
+    if (stage) {
+      stage.addEventListener('click', async (e) => {
+        const optBtn = e.target.closest('[data-talk-opt]');
+        if (optBtn) {
+          const i = parseInt(optBtn.getAttribute('data-talk-opt'), 10);
+          const step = talkCur.d.steps[talkCur.i];
+          const src = talkCur.phase === 'simple' ? step.simple.opts : step.opts;
+          const opt = src[i];
+          if (!opt) return;
+          talkCur.log.push({ who: 'you', pl: opt.pl, tr: opt.tr, ar: opt.ar });
+          if (opt.ok && talkCur.phase === 'step') talkCur.first++;
+          if (!opt.ok && talkCur.phase === 'step') talkCur.wrong.push(talkCur.d.topicKey);
+          talkCur.pending = { opt: opt, phase: talkCur.phase };
+          renderTalk();
+          return;
+        }
+        const next = e.target.closest('[data-talk-next]');
+        if (next) {
+          if (next.getAttribute('data-talk-next') === 'simple') talkStartSimple();
+          else talkAdvance();
+          return;
+        }
+        const restart = e.target.closest('[data-talk-restart]');
+        if (restart) {
+          talkCur = { d: talkCur.d, i: 0, first: 0, wrong: [], phase: 'step', pending: null, log: [] };
+          talkStartStep();
+          return;
+        }
+        const fin = e.target.closest('[data-talk-finish]');
+        if (fin) { talkFinish(); return; }
+        const recBtn = e.target.closest('[data-talk-rec]');
+        const stopBtn = e.target.closest('[data-talk-stop-rec]');
+        if (recBtn || stopBtn) {
+          const status = $('#talkRecStatus');
+          const play = $('#talkPlayback');
+          const rec = $('[data-talk-rec]');
+          const stop = $('[data-talk-stop-rec]');
+          if (recBtn) {
+            if (!navigator.mediaDevices || !window.MediaRecorder) {
+              status.innerHTML = '<span style="color:var(--bad)">المتصفح لا يدعم التسجيل. جرّب Safari على الآيفون أو كروم على الأندرويد.</span>';
+              return;
+            }
+            try {
+              const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+              recChunks = [];
+              recorder = new MediaRecorder(stream);
+              recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+              recorder.onstop = () => {
+                const blob = new Blob(recChunks, { type: recorder.mimeType || 'audio/webm' });
+                if (recUrls[0]) URL.revokeObjectURL(recUrls[0]);
+                recUrls[0] = URL.createObjectURL(blob);
+                play.innerHTML = '<div class="small muted" style="margin-top:8px">تسجيلك:</div><audio controls src="' + recUrls[0] + '"></audio>' +
+                  '<div class="small muted">اسمع التسجيل وبعدين اسمع النطق الأصلي تاني وقارن.</div>';
+                status.innerHTML = '<span style="color:var(--ok)">تم التسجيل — استمع وقارن</span>';
+                stream.getTracks().forEach((t) => t.stop());
+              };
+              recorder.start();
+              status.innerHTML = '<span class="rec-dot"></span> جاري التسجيل… اضغط «إيقاف التسجيل» عند الانتهاء';
+              if (rec) rec.hidden = true;
+              if (stop) stop.hidden = false;
+            } catch (err) {
+              status.innerHTML = '<span style="color:var(--bad)">لم يُسمح باستخدام الميكروفون. افتح إعدادات المتصفح واسمح للموقع بالوصول للميكروفون.</span>';
+            }
+            return;
+          }
+          if (recorder && recorder.state !== 'inactive') recorder.stop();
+          if (stop) stop.hidden = true;
+          if (rec) rec.hidden = false;
+        }
+      });
+    }
+  }
+
   /* ---------------- exam ---------------- */
   function examView(levelId) {
     const lv = levelById(levelId);
@@ -1311,6 +1583,7 @@
     else if (seg === 'level') html = levelView(parts[1]);
     else if (seg === 'lesson') { html = lessonView(parts[1]); afterRender = startLessonQuiz; }
     else if (seg === 'dictionary') { html = dictionaryView(params); afterRender = bindDictionary; }
+    else if (seg === 'talk') { html = parts[1] ? talkRunView(parts[1]) : talkView(); if (parts[1]) afterRender = bindTalk; }
     else if (seg === 'practice') { html = practiceView(); afterRender = bindPractice; }
     else if (seg === 'review') { html = reviewView(); afterRender = bindReview; }
     else if (seg === 'shadowing') { html = shadowingView(params); afterRender = bindShadowing; }

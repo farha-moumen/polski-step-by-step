@@ -1,10 +1,10 @@
 /* POLSKI STEP BY STEP — service worker */
-const VERSION = 'pss-v1.1.2';
+const VERSION = 'pss-v1.1.3';
 const OFFLINE = 'pss-offline-v1'; // the user's full offline copy: never deleted by an update
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './assets/styles.css', './assets/store.js', './assets/audio.js', './assets/app.js',
-  './assets/data/a0.js', './assets/data/levels.js',
+  './assets/data/a0.js', './assets/data/levels.js', './assets/data/talk.js',
   './audio/manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];

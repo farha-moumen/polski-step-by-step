@@ -213,7 +213,7 @@
     warned = true;
     const el = document.getElementById('toast');
     if (el) {
-      el.innerHTML = '<div>جهازك لا يحتوي على صوت بولندي مثبّت، فالنطق قد يكون غير دقيق. راجع التنبيه أعلى الصفحة لطريقة تثبيته.</div>';
+      el.innerHTML = '<div>الجملة دي مش ليها ملف صوتي جاهز، فاتقرأت بصوت جهازك اللي مش بولندي — ممكن يطلع غير دقيق.</div>';
       el.classList.add('show');
       setTimeout(() => el.classList.remove('show'), 6000);
     }
