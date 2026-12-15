@@ -1091,12 +1091,6 @@
     else html = notFound();
 
     view.innerHTML = html;
-    try {
-      if (document.querySelector('#view [data-say]')) {
-        const n = voiceNotice();
-        if (n) view.insertAdjacentHTML('afterbegin', '<div class="wrap" style="padding-top:16px">' + n + '</div>');
-      }
-    } catch (e) {}
     markActive('#' + path);
     window.scrollTo(0, 0);
     try { if (afterRender) afterRender(); } catch (e) { console.error(e); }
@@ -1150,6 +1144,8 @@
     S.touchDay();
 
     if (!isStandalone() && (isIOS || deferredPrompt)) showInstallButtons(true);
+
+    if (SP && SP.preload) SP.preload();
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

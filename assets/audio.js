@@ -133,13 +133,20 @@
   function speak(text, opts) {
     opts = opts || {};
     if (!text) return false;
+    // The clip list is tiny and cached; wait for it before deciding anything,
+    // so a word is never spoken twice (clip + device voice) on the first press.
+    if (!clipManifest) {
+      loadManifest(function () { speak(text, opts); });
+      if (opts.btn) setBtn(opts.btn, true);
+      return true;
+    }
     // Prefer a pre-generated Polish clip when one exists for this exact text.
     const usedClip = playClip(text, {
       btn: opts.btn, rate: opts.rate, loop: opts.loop,
       onend: opts.onend, onstart: opts.onstart
     });
     if (usedClip) return true;
-    if (!synth) { if (opts.onerror) opts.onerror(new Error('no-synth')); return false; }
+    if (!synth) { if (opts.btn) setBtn(opts.btn, false); if (opts.onerror) opts.onerror(new Error('no-synth')); return false; }
     refresh();
     warnOnce();
     stop();
@@ -214,7 +221,7 @@
 
   window.PSS = window.PSS || {};
   window.PSS.speech = {
-    status: status, warnOnce: warnOnce,
+    status: status, warnOnce: warnOnce, preload: function () { loadManifest(function () {}); },
     supported: !!synth,
     hasPolish, voiceName, speak, stop, toggle, refresh,
     voices: () => voices

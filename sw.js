@@ -1,5 +1,5 @@
 /* POLSKI STEP BY STEP — service worker */
-const VERSION = 'pss-v1.0.5';
+const VERSION = 'pss-v1.0.6';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './assets/styles.css', './assets/store.js', './assets/audio.js', './assets/app.js',
