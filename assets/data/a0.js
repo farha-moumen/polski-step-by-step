@@ -286,7 +286,7 @@ PSS.registerLevel({
       { t: 'h', ar: '3) العمر — قاعدة مهمة' },
       { t: 'words', ids: ['w_ile_masz_lat', 'w_rok'] },
       { t: 'table', head: ['العمر', 'الصيغة', 'مثال'], rows: [
-        ['1', '<span class="pl">rok</span>', '<span class="pl">Mam jeden rok.</span>'],
+        ['1', '<span class="pl">rok</span>', '<span class="pl">Mam rok.</span>'],
         ['2 – 4', '<span class="pl">lata</span>', '<span class="pl">Mam trzy lata.</span> = عمري 3 سنوات'],
         ['5 – 21', '<span class="pl">lat</span>', '<span class="pl">Mam dwadzieścia lat.</span> = عمري 20 سنة'],
         ['22, 23, 24', '<span class="pl">lata</span>', '<span class="pl">Mam dwadzieścia cztery lata.</span>']
@@ -487,7 +487,7 @@ PSS.registerLevel({
   words: [
     { id: 'w_poniedzialek', pl: 'poniedziałek', ar: 'الاثنين', tr: 'پونيېجياوېك', pos: 'اسم', g: 'مذكر', ex: 'W poniedziałek idę do pracy.', exTr: 'ڤې پونيېجياوېك إيده دو پراتسي.', exAr: 'يوم الاثنين أذهب إلى العمل.', topic: 'الأيام' },
     { id: 'w_wtorek', pl: 'wtorek', ar: 'الثلاثاء', tr: 'ڤتورېك', pos: 'اسم', g: 'مذكر', ex: 'We wtorek mam lekcję.', exTr: 'ڤې ڤتورېك مام لېكتسيون.', exAr: 'يوم الثلاثاء لدي درس.', topic: 'الأيام' },
-    { id: 'w_sroda', pl: 'środa', ar: 'الأربعاء', tr: 'شْرودا', pos: 'اسم', g: 'مؤنث', ex: 'W środę jest wolne.', exTr: 'ڤې شْرودې يېست ڤولنې.', exAr: 'يوم الأربعاء عطلة.', topic: 'الأيام' },
+    { id: 'w_sroda', pl: 'środa', ar: 'الأربعاء', tr: 'شْرودا', pos: 'اسم', g: 'مؤنث', ex: 'W środę mam wolne.', exTr: 'ڤې شْرودې يېست ڤولنې.', exAr: 'يوم الأربعاء عطلة.', topic: 'الأيام' },
     { id: 'w_czwartek', pl: 'czwartek', ar: 'الخميس', tr: 'تشارتېك', pos: 'اسم', g: 'مذكر', ex: 'W czwartek pracuję.', exTr: 'ڤې تشارتېك پراتسويې.', exAr: 'يوم الخميس أعمل.', topic: 'الأيام' },
     { id: 'w_piatek', pl: 'piątek', ar: 'الجمعة', tr: 'پيونتېك', pos: 'اسم', g: 'مذكر', ex: 'W piątek idziemy do restauracji.', exTr: 'ڤې پيونتېك إيجيېمي دو رېستاوراتسي.', exAr: 'يوم الجمعة نذهب إلى مطعم.', topic: 'الأيام' },
     { id: 'w_sobota', pl: 'sobota', ar: 'السبت', tr: 'سوبوتا', pos: 'اسم', g: 'مؤنث', ex: 'W sobotę odpoczywam.', exTr: 'ڤې سوبوتې أودپوتشيڤام.', exAr: 'يوم السبت أستريح.', topic: 'الأيام' },
@@ -543,9 +543,9 @@ PSS.registerLevel({
   icon: 'cards',
   words: [
     { id: 'w_styczen', pl: 'styczeń', ar: 'يناير', tr: 'ستيتشيېني', pos: 'اسم', g: 'مذكر', ex: 'W styczniu jest zimno.', exTr: 'ڤې ستيتشنيو يېست جيمنو.', exAr: 'في يناير الجو بارد.', topic: 'الشهور' },
-    { id: 'w_luty', pl: 'luty', ar: 'فبراير', tr: 'لوتي', pos: 'اسم', g: 'مذكر', ex: 'W lutym jest krótki miesiąc.', exTr: 'ڤې لوتيم يېست كروتكي ميېشيونتس.', exAr: 'في فبراير شهر قصير.', topic: 'الشهور' },
+    { id: 'w_luty', pl: 'luty', ar: 'فبراير', tr: 'لوتي', pos: 'اسم', g: 'مذكر', ex: 'Luty jest krótkim miesiącem.', exTr: 'ڤې لوتيم يېست كروتكي ميېشيونتس.', exAr: 'في فبراير شهر قصير.', topic: 'الشهور' },
     { id: 'w_marzec', pl: 'marzec', ar: 'مارس', tr: 'ماشېتس', pos: 'اسم', g: 'مذكر', ex: 'W marcu zaczyna się wiosna.', exTr: 'ڤې مارتسو زاتشينا شيە ڤيوسنا.', exAr: 'في مارس يبدأ الربيع.', topic: 'الشهور' },
-    { id: 'w_kwiecien', pl: 'kwiecień', ar: 'أبريل', tr: 'كڤيېتشيېني', pos: 'اسم', g: 'مذكر', ex: 'W kwietniu są święta.', exTr: 'ڤې كڤيېتنيو سون شڤيېنتا.', exAr: 'في أبريل أعياد.', topic: 'الشهور' },
+    { id: 'w_kwiecien', pl: 'kwiecień', ar: 'أبريل', tr: 'كڤيېتشيېني', pos: 'اسم', g: 'مذكر', ex: 'W kwietniu są święta Wielkanocne.', exTr: 'ڤې كڤيېتنيو سون شڤيېنتا.', exAr: 'في أبريل أعياد.', topic: 'الشهور' },
     { id: 'w_maj', pl: 'maj', ar: 'مايو', tr: 'ماي', pos: 'اسم', g: 'مذكر', ex: 'W maju jest ciepło.', exTr: 'ڤې مايو يېست تشيېپوو.', exAr: 'في مايو الجو دافئ.', topic: 'الشهور' },
     { id: 'w_czerwiec', pl: 'czerwiec', ar: 'يونيو', tr: 'تشېرڤيېتس', pos: 'اسم', g: 'مذكر', ex: 'W czerwcu są wakacje.', exTr: 'ڤې تشېرڤتسو سون ڤاكاتسيې.', exAr: 'في يونيو عطلة الصيف.', topic: 'الشهور' },
     { id: 'w_lipiec', pl: 'lipiec', ar: 'يوليو', tr: 'ليپيېتس', pos: 'اسم', g: 'مذكر', ex: 'W lipcu jest gorąco.', exTr: 'ڤې ليپتسو يېست گورونتسو.', exAr: 'في يوليو الجو حار.', topic: 'الشهور' },
@@ -741,7 +741,7 @@ PSS.registerLevel({
       { t: 'sent', items: [
         { pl: 'Jestem z Egiptu.', tr: 'يېستېم زې إېگيپتو.', ar: 'أنا من مصر.' },
         { pl: 'Mam dwadzieścia cztery lata.', tr: 'مام دڤاجيېشچا تشتېري لاتا.', ar: 'عمري أربع وعشرون سنة.' },
-        { pl: 'Mieszkam w Polsce, ale pracuję po polsku.', tr: 'ميېشكام ڤې پولسې، آلې پراتسويې پو پولسكو.', ar: 'أسكن في بولندا، لكن أعمل بالبولندية.' },
+        { pl: 'Mieszkam w Polsce i pracuję w Gdańsku.', tr: 'ميېشكام ڤې پولسې، آلې پراتسويې پو پولسكو.', ar: 'أسكن في بولندا، لكن أعمل بالبولندية.' },
         { pl: 'Mówię trochę po polsku.', tr: 'موڤيې تروخې پو پولسكو.', ar: 'أتحدث البولندية قليلًا.' },
         { pl: 'Lubię kawę, ale nie piję herbaty.', tr: 'لوبيې كاڤې، آلې نيې پييې هېرباتي.', ar: 'أحب القهوة، لكن لا أشرب الشاي.' },
         { pl: 'Nie mam czasu.', tr: 'نيې مام تشاسو.', ar: 'ليس لدي وقت.' },
@@ -809,7 +809,7 @@ PSS.registerLevel({
       { t: 'h', ar: 'الربط: i (و) / ale (لكن)' },
       { t: 'words', ids: ['w_i', 'w_ale', 'w_bardzo', 'w_tez', 'w_tylko', 'w_juz', 'w_jeszcze', 'w_troche', 'w_duzo'] },
       { t: 'sent', items: [
-        { pl: 'Mówię trochę po polsku, ale nie dużo.', tr: 'موڤيې تروخې پو پولسكو، آلې نيې دوشو.', ar: 'أتحدث البولندية قليلًا، لكن ليس كثيرًا.' },
+        { pl: 'Mówię trochę po polsku, ale nie za dużo.', tr: 'موڤيې تروخې پو پولسكو، آلې نيې دوشو.', ar: 'أتحدث البولندية قليلًا، لكن ليس كثيرًا.' },
         { pl: 'Lubię kawę i herbatę.', tr: 'لوبيې كاڤې إي هېرباتې.', ar: 'أحب القهوة والشاي.' },
         { pl: 'Już rozumiem!', tr: 'يوش روزوميېم!', ar: 'أفهم الآن!' },
         { pl: 'Jeszcze nie, ale uczę się.', tr: 'يېشچې نيې، آلې أوتشې شيە.', ar: 'ليس بعد، لكنني أتعلم.' }
