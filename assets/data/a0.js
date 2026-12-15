@@ -190,7 +190,7 @@ PSS.registerLevel({
     { id: 'w_smacznego', pl: 'smacznego', ar: 'بالهناء والشفاء', tr: 'سماتشنېگو', pos: 'عبارة', ex: 'Smacznego!', exTr: 'سماتشنېگو!', exAr: 'بالهناء والشفاء!', topic: 'التحيات' },
     { id: 'w_na_zdrowie', pl: 'na zdrowie', ar: 'في صحتك (عند الشرب أو العطس)', tr: 'نا زدروڤيې', pos: 'عبارة', ex: 'Na zdrowie!', exTr: 'نا زدروڤيې!', exAr: 'في صحتك!', topic: 'التحيات' },
     { id: 'w_nie_rozumiem', pl: 'nie rozumiem', ar: 'لا أفهم', tr: 'نيې روزوميېم', pos: 'عبارة', ex: 'Przepraszam, nie rozumiem po polsku.', exTr: 'پژېپراشام، نيې روزوميېم پو پولسكو.', exAr: 'عفوًا، لا أفهم البولندية.', topic: 'التحيات' },
-    { id: 'w_co_slychac', pl: 'co słychać?', ar: 'ما الأخبار؟', tr: 'تسو سْڤېخاش؟', pos: 'عبارة', ex: 'Co słychać u ciebie?', exTr: 'تسو سْڤېخاش أو تشيېبيې؟', exAr: 'ما أخبارك؟', topic: 'التحيات' }
+    { id: 'w_co_slychac', pl: 'co słychać?', ar: 'ما الأخبار؟', tr: 'تسو سْڤېخاتش؟', pos: 'عبارة', ex: 'Co słychać u ciebie?', exTr: 'تسو سْڤېخاش أو تشيېبيې؟', exAr: 'ما أخبارك؟', topic: 'التحيات' }
   ],
   lessons: [{
     id: 'a0-u3-l1',
@@ -250,7 +250,6 @@ PSS.registerLevel({
     { id: 'w_imie', pl: 'imię', ar: 'الاسم الأول', tr: 'إيميې', pos: 'اسم', g: 'محايد', pl2: 'imiona', ex: 'Moje imię to Farha.', exTr: 'مويې إيميې تو فارحا.', exAr: 'اسمي الأول فرحة.', topic: 'التعارف' },
     { id: 'w_nazwisko', pl: 'nazwisko', ar: 'اسم العائلة', tr: 'نازڤيسكو', pos: 'اسم', g: 'محايد', pl2: 'nazwiska', ex: 'Jakie ma pan nazwisko?', exTr: 'ياكيې ما پان نازڤيسكو؟', exAr: 'ما اسم عائلتك يا سيدي؟', topic: 'التعارف' },
     { id: 'w_skad_jestes', pl: 'skąd jesteś?', ar: 'من أين أنت؟', tr: 'سكونت يېستېش؟', pos: 'عبارة', ex: 'Skąd jesteś? Z Egiptu?', exTr: 'سكونت يېستېش؟ زې إېگيپتو؟', exAr: 'من أين أنت؟ من مصر؟', topic: 'التعارف' },
-    { id: 'w_jestem_z', pl: 'jestem z…', ar: 'أنا من…', tr: 'يېستېم زې…', pos: 'عبارة', ex: 'Jestem z Egiptu.', exTr: 'يېستېم زې إېگيپتو.', exAr: 'أنا من مصر.', topic: 'التعارف' },
     { id: 'w_mieszkac', pl: 'mieszkać', ar: 'أن يسكن', tr: 'ميېشكاتش', pos: 'فعل', ex: 'Mieszkam w Polsce.', exTr: 'ميېشكام ڤې پولسې.', exAr: 'أسكن في بولندا.', topic: 'التعارف' },
     { id: 'w_gdzie_mieszkasz', pl: 'gdzie mieszkasz?', ar: 'أين تسكن؟', tr: 'گجيې ميېشكاش؟', pos: 'عبارة', ex: 'Gdzie mieszkasz w Polsce?', exTr: 'گجيې ميېشكاش ڤې پولسې؟', exAr: 'أين تسكن في بولندا؟', topic: 'التعارف' },
     { id: 'w_ile_masz_lat', pl: 'ile masz lat?', ar: 'كم عمرك؟', tr: 'إيلې ماش لات؟', pos: 'عبارة', ex: 'Ile masz lat?', exTr: 'إيلې ماش لات؟', exAr: 'كم عمرك؟', topic: 'التعارف' },
@@ -419,7 +418,7 @@ PSS.registerLevel({
   desc: 'الألوان الأساسية، وكيف تتفق الصفة مع الاسم',
   icon: 'cards',
   words: [
-    { id: 'w_bialy', pl: 'biały', ar: 'أبيض', tr: 'بيالِ', pos: 'صفة', ex: 'Mam biały samochód.', exTr: 'مام بيالِ ساموخوت.', exAr: 'لدي سيارة بيضاء.', topic: 'الألوان' },
+    { id: 'w_bialy', pl: 'biały', ar: 'أبيض', tr: 'بياوِ', pos: 'صفة', ex: 'Mam biały samochód.', exTr: 'مام بيالِ ساموخوت.', exAr: 'لدي سيارة بيضاء.', topic: 'الألوان' },
     { id: 'w_czarny', pl: 'czarny', ar: 'أسود', tr: 'تشارني', pos: 'صفة', ex: 'To jest czarny kot.', exTr: 'تو يېست تشارني كوت.', exAr: 'هذه قطة سوداء.', topic: 'الألوان' },
     { id: 'w_czerwony', pl: 'czerwony', ar: 'أحمر', tr: 'تشېرڤوني', pos: 'صفة', ex: 'Czerwony to kolor Polski.', exTr: 'تشېرڤوني تو كولور پولسكي.', exAr: 'الأحمر هو لون بولندا.', topic: 'الألوان' },
     { id: 'w_niebieski', pl: 'niebieski', ar: 'أزرق', tr: 'نيېبيېسكي', pos: 'صفة', ex: 'Niebo jest niebieskie.', exTr: 'نيېبو يېست نيېبيېسكيې.', exAr: 'السماء زرقاء.', topic: 'الألوان' },
@@ -428,7 +427,7 @@ PSS.registerLevel({
     { id: 'w_szary', pl: 'szary', ar: 'رمادي', tr: 'شاري', pos: 'صفة', ex: 'Szary sweter.', exTr: 'شاري سفېتېر.', exAr: 'سترة رمادية.', topic: 'الألوان' },
     { id: 'w_brazowy', pl: 'brązowy', ar: 'بني', tr: 'برونزوڤي', pos: 'صفة', ex: 'Brązowe oczy.', exTr: 'برونزوڤيې أوتشي.', exAr: 'عيون بنية.', topic: 'الألوان' },
     { id: 'w_rozowy', pl: 'różowy', ar: 'وردي', tr: 'روژوڤي', pos: 'صفة', ex: 'Różowa sukienka.', exTr: 'روژوڤا سوكيېنكا.', exAr: 'فستان وردي.', topic: 'الألوان' },
-    { id: 'w_pomaranczowy', pl: 'pomarańczowy', ar: 'برتقالي', tr: 'پومارانچوڤي', pos: 'صفة', ex: 'Pomarańczowy sok.', exTr: 'پومارانچوڤي سوك.', exAr: 'عصير برتقال.', topic: 'الألوان' },
+    { id: 'w_pomaranczowy', pl: 'pomarańczowy', ar: 'برتقالي', tr: 'پومارانيچوڤي', pos: 'صفة', ex: 'Pomarańczowy sok.', exTr: 'پومارانچوڤي سوك.', exAr: 'عصير برتقال.', topic: 'الألوان' },
     { id: 'w_fioletowy', pl: 'fioletowy', ar: 'بنفسجي', tr: 'فيولېتوڤي', pos: 'صفة', ex: 'Fioletowy kwiat.', exTr: 'فيولېتوڤي كفيات.', exAr: 'زهرة بنفسجية.', topic: 'الألوان' },
     { id: 'w_zloty_kolor', pl: 'złoty', ar: 'ذهبي', tr: 'زْڤوتي', pos: 'صفة', ex: 'Złoty pierścionek.', exTr: 'زْڤوتي پيېرشچيونېك.', exAr: 'خاتم ذهبي.', topic: 'الألوان' },
     { id: 'w_srebrny', pl: 'srebrny', ar: 'فضي', tr: 'سرېبرني', pos: 'صفة', ex: 'Srebrny zegarek.', exTr: 'سرېبرني زېگاريېك.', exAr: 'ساعة فضية.', topic: 'الألوان' },
@@ -492,7 +491,7 @@ PSS.registerLevel({
     { id: 'w_piatek', pl: 'piątek', ar: 'الجمعة', tr: 'پيونتېك', pos: 'اسم', g: 'مذكر', ex: 'W piątek idziemy do restauracji.', exTr: 'ڤې پيونتېك إيجيېمي دو رېستاوراتسي.', exAr: 'يوم الجمعة نذهب إلى مطعم.', topic: 'الأيام' },
     { id: 'w_sobota', pl: 'sobota', ar: 'السبت', tr: 'سوبوتا', pos: 'اسم', g: 'مؤنث', ex: 'W sobotę odpoczywam.', exTr: 'ڤې سوبوتې أودپوتشيڤام.', exAr: 'يوم السبت أستريح.', topic: 'الأيام' },
     { id: 'w_niedziela', pl: 'niedziela', ar: 'الأحد', tr: 'نيېجيېلا', pos: 'اسم', g: 'مؤنث', ex: 'W niedzielę jestem w domu.', exTr: 'ڤې نيېجيېلې يېستېم ڤې دومو.', exAr: 'يوم الأحد أكون في البيت.', topic: 'الأيام' },
-    { id: 'w_dzis', pl: 'dziś / dzisiaj', ar: 'اليوم', tr: 'جيش / جيشاي', pos: 'ظرف', ex: 'Dziś jest poniedziałek.', exTr: 'جيش يېست پونيېجياوېك.', exAr: 'اليوم هو الاثنين.', topic: 'الأيام' },
+    { id: 'w_dzis', pl: 'dziś', ar: 'اليوم (وتُقال أيضًا dzisiaj)', tr: 'جيش / جيشاي', pos: 'ظرف', ex: 'Dziś jest poniedziałek.', exTr: 'جيش يېست پونيېجياوېك.', exAr: 'اليوم هو الاثنين.', topic: 'الأيام' },
     { id: 'w_jutro', pl: 'jutro', ar: 'غدًا', tr: 'يوتْرو', pos: 'ظرف', ex: 'Jutro idę do lekarza.', exTr: 'يوتْرو إيده دو لېكارزا.', exAr: 'غدًا أذهب إلى الطبيب.', topic: 'الأيام' },
     { id: 'w_wczoraj', pl: 'wczoraj', ar: 'أمس', tr: 'ڤتشوراي', pos: 'ظرف', ex: 'Wczoraj byłam w mieście.', exTr: 'ڤتشوراي بِوام ڤې ميېشچيې.', exAr: 'أمس كنت في المدينة.', topic: 'الأيام' },
     { id: 'w_tydzien', pl: 'tydzień', ar: 'أسبوع', tr: 'تيدجيېني', pos: 'اسم', g: 'مذكر', pl2: 'tygodnie', ex: 'Siedem dni w tygodniu.', exTr: 'شيېدېم دني ڤې تيگودنيو.', exAr: 'سبعة أيام في الأسبوع.', topic: 'الأيام' },
@@ -544,7 +543,7 @@ PSS.registerLevel({
   words: [
     { id: 'w_styczen', pl: 'styczeń', ar: 'يناير', tr: 'ستيتشيېني', pos: 'اسم', g: 'مذكر', ex: 'W styczniu jest zimno.', exTr: 'ڤې ستيتشنيو يېست جيمنو.', exAr: 'في يناير الجو بارد.', topic: 'الشهور' },
     { id: 'w_luty', pl: 'luty', ar: 'فبراير', tr: 'لوتي', pos: 'اسم', g: 'مذكر', ex: 'Luty jest krótkim miesiącem.', exTr: 'ڤې لوتيم يېست كروتكي ميېشيونتس.', exAr: 'في فبراير شهر قصير.', topic: 'الشهور' },
-    { id: 'w_marzec', pl: 'marzec', ar: 'مارس', tr: 'ماشېتس', pos: 'اسم', g: 'مذكر', ex: 'W marcu zaczyna się wiosna.', exTr: 'ڤې مارتسو زاتشينا شيە ڤيوسنا.', exAr: 'في مارس يبدأ الربيع.', topic: 'الشهور' },
+    { id: 'w_marzec', pl: 'marzec', ar: 'مارس', tr: 'ماژېتس', pos: 'اسم', g: 'مذكر', ex: 'W marcu zaczyna się wiosna.', exTr: 'ڤې مارتسو زاتشينا شيە ڤيوسنا.', exAr: 'في مارس يبدأ الربيع.', topic: 'الشهور' },
     { id: 'w_kwiecien', pl: 'kwiecień', ar: 'أبريل', tr: 'كڤيېتشيېني', pos: 'اسم', g: 'مذكر', ex: 'W kwietniu są święta Wielkanocne.', exTr: 'ڤې كڤيېتنيو سون شڤيېنتا.', exAr: 'في أبريل أعياد.', topic: 'الشهور' },
     { id: 'w_maj', pl: 'maj', ar: 'مايو', tr: 'ماي', pos: 'اسم', g: 'مذكر', ex: 'W maju jest ciepło.', exTr: 'ڤې مايو يېست تشيېپوو.', exAr: 'في مايو الجو دافئ.', topic: 'الشهور' },
     { id: 'w_czerwiec', pl: 'czerwiec', ar: 'يونيو', tr: 'تشېرڤيېتس', pos: 'اسم', g: 'مذكر', ex: 'W czerwcu są wakacje.', exTr: 'ڤې تشېرڤتسو سون ڤاكاتسيې.', exAr: 'في يونيو عطلة الصيف.', topic: 'الشهور' },
@@ -777,8 +776,8 @@ PSS.registerLevel({
     { id: 'w_juz', pl: 'już', ar: 'بالفعل / الآن', tr: 'يوش', pos: 'ظرف', ex: 'Już rozumiem.', exTr: 'يوش روزوميېم.', exAr: 'أفهم الآن.', topic: 'الجمل' },
     { id: 'w_jeszcze', pl: 'jeszcze', ar: 'لا يزال / بعد', tr: 'يېشچې', pos: 'ظرف', ex: 'Jeszcze nie.', exTr: 'يېشچې نيې.', exAr: 'ليس بعد.', topic: 'الجمل' },
     { id: 'w_troche', pl: 'trochę', ar: 'قليلًا', tr: 'تروخې', pos: 'ظرف', ex: 'Mówię trochę po polsku.', exTr: 'موڤيې تروخې پو پولسكو.', exAr: 'أتحدث البولندية قليلًا.', topic: 'الجمل' },
-    { id: 'w_duzo', pl: 'dużo', ar: 'كثيرًا', tr: 'دوشو', pos: 'ظرف', ex: 'Uczę się dużo.', exTr: 'أوتشې شيە دوشو.', exAr: 'أتعلم كثيرًا.', topic: 'الجمل' },
-    { id: 'w_ksiazka', pl: 'książka', ar: 'كتاب', tr: 'كشيونشكا', pos: 'اسم', g: 'مؤنث', pl2: 'książki', ex: 'To jest moja książka.', exTr: 'تو يېست مويا كشيونشكا.', exAr: 'هذا كتابي.', topic: 'الجمل' },
+    { id: 'w_duzo', pl: 'dużo', ar: 'كثيرًا', tr: 'دوژو', pos: 'ظرف', ex: 'Uczę się dużo.', exTr: 'أوتشې شيە دوشو.', exAr: 'أتعلم كثيرًا.', topic: 'الجمل' },
+    { id: 'w_ksiazka', pl: 'książka', ar: 'كتاب', tr: 'كشيونژكا', pos: 'اسم', g: 'مؤنث', pl2: 'książki', ex: 'To jest moja książka.', exTr: 'تو يېست مويا كشيونشكا.', exAr: 'هذا كتابي.', topic: 'الجمل' },
     { id: 'w_kawa', pl: 'kawa', ar: 'قهوة', tr: 'كاڤا', pos: 'اسم', g: 'مؤنث', ex: 'Lubię kawę.', exTr: 'لوبيې كاڤې.', exAr: 'أحب القهوة.', topic: 'الجمل' },
     { id: 'w_herbata', pl: 'herbata', ar: 'شاي', tr: 'هېرباتا', pos: 'اسم', g: 'مؤنث', ex: 'Poproszę herbatę.', exTr: 'پوپروشې هېرباتې.', exAr: 'أريد شايًا، من فضلك.', topic: 'الجمل' }
   ],
@@ -844,7 +843,7 @@ PSS.registerLevel({
     { id: 'w_jak', pl: 'jak', ar: 'كيف', tr: 'ياك', pos: 'أداة استفهام', ex: 'Jak się masz?', exTr: 'ياك شيە ماش؟', exAr: 'كيف حالك؟', topic: 'الأسئلة' },
     { id: 'w_dlaczego', pl: 'dlaczego', ar: 'لماذا', tr: 'دلاتشېگو', pos: 'أداة استفهام', ex: 'Dlaczego nie?', exTr: 'دلاتشېگو نيې؟', exAr: 'لماذا لا؟', topic: 'الأسئلة' },
     { id: 'w_ile', pl: 'ile', ar: 'كم', tr: 'إيلې', pos: 'أداة استفهام', ex: 'Ile to kosztuje?', exTr: 'إيلې تو كوشتويې؟', exAr: 'كم يكلف هذا؟', topic: 'الأسئلة' },
-    { id: 'w_jaki', pl: 'jaki / jaka / jakie', ar: 'أي / ما نوع', tr: 'ياكي / ياكا / ياكيې', pos: 'أداة استفهام', ex: 'Jaki to kolor?', exTr: 'ياكي تو كولور؟', exAr: 'ما هذا اللون؟', topic: 'الأسئلة' },
+    { id: 'w_jaki', pl: 'jaki', ar: 'أي / ما نوع (والمؤنث jaka، والمحايد jakie)', tr: 'ياكي', pos: 'أداة استفهام', ex: 'Jaki to kolor?', exTr: 'ياكي تو كولور؟', exAr: 'ما هذا اللون؟', topic: 'الأسئلة' },
     { id: 'w_ktory', pl: 'który', ar: 'أيّ (من بين)', tr: 'كتوري', pos: 'أداة استفهام', ex: 'Który autobus jedzie do centrum?', exTr: 'كتوري أوتوبوس يېجيې دو تسېنتروم؟', exAr: 'أي حافلة تذهب إلى المركز؟', topic: 'الأسئلة' },
     { id: 'w_czy', pl: 'czy', ar: 'هل', tr: 'تشي', pos: 'أداة استفهام', ex: 'Czy mówisz po polsku?', exTr: 'تشي موڤيش پو پولسكو؟', exAr: 'هل تتحدث البولندية؟', topic: 'الأسئلة' },
     { id: 'w_skad', pl: 'skąd', ar: 'من أين', tr: 'سكونت', pos: 'أداة استفهام', ex: 'Skąd jesteś?', exTr: 'سكونت يېستېش؟', exAr: 'من أين أنت؟', topic: 'الأسئلة' },
